@@ -1,4 +1,10 @@
+[![Fjell Firestore · Python. Document storage.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/python-lib-firestore.jpg)](https://getfjell.com/lib-firestore.html?language=python)
+
+[Field guide](https://getfjell.com/lib-firestore.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-lib-firestore) · [Connections](https://getfjell.com/architecture.html?language=python#part-lib-firestore) · [Playbook](https://github.com/fjellgrunn/python-lib-firestore/blob/4e9c825a0abc87eccd5b9368979a674735c71f24/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell lib-firestore for Python
+
+> Map an Item to a document. Race two creates for the same key and check that the surviving document is complete and belongs to its parent.
 
 **Source preview · Python 3.11+ · Apache-2.0**
 
