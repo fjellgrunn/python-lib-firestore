@@ -1,14 +1,26 @@
-[![Fjell Firestore · Python. Document storage.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/python-lib-firestore.jpg)](https://getfjell.com/lib-firestore.html?language=python)
+# fjell-lib-firestore · Python
 
-[Field guide](https://getfjell.com/lib-firestore.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-lib-firestore) · [Connections](https://getfjell.com/architecture.html?language=python#part-lib-firestore) · [Playbook](https://github.com/fjellgrunn/python-lib-firestore/blob/4e9c825a0abc87eccd5b9368979a674735c71f24/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+Map keys to Firestore paths with the Python SDK. A conditional write checks the expected Item in a transaction that can be retried.
 
-# Fjell lib-firestore for Python
+[Source preview 0.1.0a1](https://github.com/fjellgrunn/python-lib-firestore/tree/4e9c825a0abc87eccd5b9368979a674735c71f24) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-> Map an Item to a document. Race two creates for the same key and check that the surviving document is complete and belongs to its parent.
+## Guard a document update
 
-**Source preview · Python 3.11+ · Apache-2.0**
+Keep the complete key in the document path. Read the current Item, replace it only if its value still matches the expected snapshot and check the stored key on return. Retryable transaction handlers must avoid external side effects.
 
-Fjell Items in Firestore with create-only documents and guarded writes.
+**Public API** · `Firestore`
+
+## Install in an application
+
+Use Python 3.11 or later with Git. Run this in a virtual environment.
+
+```sh
+python -m pip install 'fjell-lib-firestore @ git+https://github.com/fjellgrunn/python-lib-firestore@4e9c825a0abc87eccd5b9368979a674735c71f24'
+```
+
+[API reference](https://getfjell.com/lib-firestore.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-lib-firestore) · [Dependencies](https://getfjell.com/architecture.html?language=python#part-lib-firestore)
+
+## Implementation details
 
 A document path combines a dedicated prefix and a validated root-first route.
 Each Item is a separate document with its complete key and a JSON-compatible field map.
@@ -33,12 +45,11 @@ credential scope. The adapter never lists collections or deletes descendants.
 ## Component boundary
 
 - Python distribution `fjell-lib-firestore` exposes `fjell_lib_firestore`. See the [implementation](src/fjell_lib_firestore/__init__.py) and [contract tests](tests).
-- Related Fjell dependencies in this language — [types](https://github.com/fjellgrunn/python-types) · [core](https://github.com/fjellgrunn/python-core) · [validation](https://github.com/fjellgrunn/python-validation) · [http-api](https://github.com/fjellgrunn/python-http-api)
+- Related libraries · [types](https://github.com/fjellgrunn/python-types) · [core](https://github.com/fjellgrunn/python-core) · [validation](https://github.com/fjellgrunn/python-validation) · [http-api](https://github.com/fjellgrunn/python-http-api)
 - The [component guide](https://getfjell.com/lib-firestore.html) compares roles across languages. The [Python integration repository](https://github.com/fjellgrunn/python) assembles the components.
 - Use the checkout with Git available. Source dependencies, when present, use reviewed Git revisions. This preview has no package-registry release.
 
 [Agent instructions](AGENTS.md) · [Playbooks](docs/playbooks.md) · [Implementation status](https://getfjell.com/languages.html#row-lib-firestore)
-
 
 ## Test with an isolated emulator
 
